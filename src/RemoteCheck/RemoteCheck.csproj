@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 원격 PC 에서 켜는 점검 연결 창 - exe 하나 (OpenSSH · 키를 안에 넣고 실행 때 풀어 씀).
+       .NET Framework 4.8 = Windows 10/11 기본 (런타임 동봉 불필요). 빌드 = ../../build.ps1
+       Elevate=false = 관리자 권한 없이 (이 PC e2e 시험용 - UAC 창을 누를 사람이 없음) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Optimize>true</Optimize>
+    <AssemblyName>RemoteCheck</AssemblyName>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <Elevate Condition="'$(Elevate)' == ''">true</Elevate>
+    <ApplicationManifest Condition="'$(Elevate)' == 'true'">admin.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Product>점검 연결</Product>
+    <Description>점검 연결 (Simple-Remote-SSH)</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="icon.ico" LogicalName="icon.ico" />
+    <EmbeddedResource Include="../../vendor/OpenSSH-Win64/sshd.exe;../../vendor/OpenSSH-Win64/sshd-session.exe;../../vendor/OpenSSH-Win64/sshd-auth.exe;../../vendor/OpenSSH-Win64/ssh.exe;../../vendor/OpenSSH-Win64/ssh-shellhost.exe;../../vendor/OpenSSH-Win64/sftp-server.exe;../../vendor/OpenSSH-Win64/libcrypto.dll;../../vendor/OpenSSH-Win64/LICENSE.txt"
+                      LogicalName="payload/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../stage/remote/tun_key;../../stage/remote/remote_host_key;../../stage/remote/authorized_keys;../../stage/remote/known_hosts"
+                      LogicalName="payload/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(DefaultHost)' != ''">
+      <_Parameter1>DefaultHost</_Parameter1>
+      <_Parameter2>$(DefaultHost)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute" Condition="'$(HostUser)' != ''">
+      <_Parameter1>HostUser</_Parameter1>
+      <_Parameter2>$(HostUser)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

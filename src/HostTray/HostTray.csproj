@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 이 PC (점검 PC) 트레이: 받기 sshd (host/start.ps1 · stop.ps1) 켜고 끄기. 빌드 = ../../build.ps1 → dist/점검받기.exe -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Optimize>true</Optimize>
+    <AssemblyName>HostTray</AssemblyName>
+    <DebugType>none</DebugType>
+    <ApplicationIcon>../RemoteCheck/icon.ico</ApplicationIcon>
+    <Product>점검 받기</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../RemoteCheck/icon.ico" LogicalName="icon.ico" />
+  </ItemGroup>
+</Project>
